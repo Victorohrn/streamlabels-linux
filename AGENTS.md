@@ -7,7 +7,7 @@ A Python daemon that listens to the Streamlabs socket and writes one text file p
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 .venv/bin/pytest
-bash -n install.sh uninstall.sh
+bash -n install.sh && bash -n uninstall.sh
 ```
 
 The tests start a local Socket.IO server in place of Streamlabs, so they need no account.
