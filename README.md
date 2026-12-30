@@ -1,9 +1,13 @@
+<img src="assets/icon.svg" width="64" height="64" alt="">
+
 # streamlabels-linux
 
 A Linux replacement for the Streamlabs **Stream Labels** app. It keeps a folder of small
 text files (`most_recent_follower.txt`, `session_top_donator.txt`, `all_time_top_cheerer.txt`, …)
 up to date while you stream, so OBS text sources can show your latest follower, top tipper,
 sub count and so on, exactly like the Windows/macOS app did.
+
+![Terminal demo: streamlabels test fills 120 label files with sample values, then the newest follower, the top tipper and the top cheerers are read from their text files](assets/demo.gif)
 
 Streamlabs never shipped the Stream Labels app or their OBS plugin for Linux. This daemon talks
 to the same Streamlabs socket that Streamlabs Desktop uses, and optionally to Twitch directly.
