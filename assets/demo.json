@@ -1,0 +1,39 @@
+{
+  "width": 900,
+  "height": 480,
+  "env": {
+    "HOME": "$TMP",
+    "XDG_CONFIG_HOME": "$TMP/.config",
+    "XDG_STATE_HOME": "$TMP/.local/state",
+    "XDG_RUNTIME_DIR": "$TMP/run",
+    "PYTHON": ".venv/bin/python"
+  },
+  "steps": [
+    {
+      "show": "streamlabels test",
+      "run": "$PYTHON -m streamlabels init >/dev/null && $PYTHON -m streamlabels test > $TMP/out && sed \"s|$TMP|~|g\" $TMP/out | head -12",
+      "hold": 2.4
+    },
+    {
+      "clear": true,
+      "show": "ls ~/StreamLabels | wc -l",
+      "run": "ls $TMP/StreamLabels | wc -l",
+      "hold": 1.6
+    },
+    {
+      "show": "cd ~/StreamLabels && cat most_recent_follower.txt",
+      "run": "cat $TMP/StreamLabels/most_recent_follower.txt",
+      "hold": 1.6
+    },
+    {
+      "show": "cat all_time_top_donator.txt",
+      "run": "cat $TMP/StreamLabels/all_time_top_donator.txt",
+      "hold": 1.6
+    },
+    {
+      "show": "cat session_top_cheerers.txt",
+      "run": "cat $TMP/StreamLabels/session_top_cheerers.txt",
+      "hold": 2
+    }
+  ]
+}
